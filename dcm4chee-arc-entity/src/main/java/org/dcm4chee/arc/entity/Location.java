@@ -148,7 +148,8 @@ import java.util.Date;
                         "select max(object_size) max_object_size from location " +
                         "join instance on location.instance_fk = instance.pk " +
                         "where series_fk = ?1 and location.object_type = ?2 " +
-                        "group by instance_fk) x")
+                        "group by instance_fk) x",
+                resultClass = Long.class)
 })
 public class Location {
 
