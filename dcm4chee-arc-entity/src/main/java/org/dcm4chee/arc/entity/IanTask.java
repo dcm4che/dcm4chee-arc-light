@@ -88,7 +88,6 @@ public class IanTask {
     @Column(name = "ian_dests", updatable = false)
     private String ianDestinations;
 
-    @Temporal(TemporalType.TIMESTAMP)
     @Column(name = "scheduled_time")
     private Date scheduledTime;
 

@@ -276,12 +276,10 @@ public class Task {
     private long version;
 
     @Basic(optional = false)
-    @Temporal(TemporalType.TIMESTAMP)
     @Column(name = "created_time", updatable = false)
     private Date createdTime;
 
     @Basic(optional = false)
-    @Temporal(TemporalType.TIMESTAMP)
     @Column(name = "updated_time")
     private Date updatedTime;
 
@@ -302,15 +300,12 @@ public class Task {
     private Status status;
 
     @Basic(optional = false)
-    @Temporal(TemporalType.TIMESTAMP)
     @Column(name = "scheduled_time")
     private Date scheduledTime;
 
-    @Temporal(TemporalType.TIMESTAMP)
     @Column(name = "proc_start_time")
     private Date processingStartTime;
 
-    @Temporal(TemporalType.TIMESTAMP)
     @Column(name = "proc_end_time")
     private Date processingEndTime;
 

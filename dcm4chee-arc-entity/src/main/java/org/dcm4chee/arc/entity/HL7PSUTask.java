@@ -84,7 +84,6 @@ public class HL7PSUTask {
     private long pk;
 
     @Basic(optional = false)
-    @Temporal(TemporalType.TIMESTAMP)
     @Column(name = "created_time", updatable = false)
     private Date createdTime;
 
@@ -96,7 +95,6 @@ public class HL7PSUTask {
     @Column(name = "aet", updatable = false)
     private String aeTitle;
 
-    @Temporal(TemporalType.TIMESTAMP)
     @Column(name = "scheduled_time")
     private Date scheduledTime;
 

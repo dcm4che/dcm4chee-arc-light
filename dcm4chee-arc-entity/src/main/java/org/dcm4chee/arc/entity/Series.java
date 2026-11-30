@@ -516,17 +516,14 @@ public class Series {
     private long version;    
 
     @Basic(optional = false)
-    @Temporal(TemporalType.TIMESTAMP)
     @Column(name = "created_time", updatable = false)
     private Date createdTime;
 
     @Basic(optional = false)
-    @Temporal(TemporalType.TIMESTAMP)
     @Column(name = "updated_time")
     private Date updatedTime;
 
     @Basic(optional = false)
-    @Temporal(TemporalType.TIMESTAMP)
     @Column(name = "modified_time")
     private Date modifiedTime;
 
@@ -667,7 +664,6 @@ public class Series {
     private String expirationExporterID;
 
     @Basic
-    @Temporal(TemporalType.TIMESTAMP)
     @Column(name = "metadata_update_time")
     private Date metadataScheduledUpdateTime;
 
@@ -680,7 +676,6 @@ public class Series {
     private int metadataUpdateFailures;
 
     @Basic
-    @Temporal(TemporalType.TIMESTAMP)
     @Column(name = "inst_purge_time")
     private Date instancePurgeTime;
 
@@ -690,7 +685,6 @@ public class Series {
     private InstancePurgeState instancePurgeState;
 
     @Basic
-    @Temporal(TemporalType.TIMESTAMP)
     @Column(name = "stgver_time")
     private Date storageVerificationTime;
 
@@ -699,7 +693,6 @@ public class Series {
     private int failuresOfLastStorageVerification;
 
     @Basic
-    @Temporal(TemporalType.TIMESTAMP)
     @Column(name = "compress_time")
     private Date compressionTime;
 

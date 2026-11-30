@@ -100,7 +100,6 @@ public class RejectedInstance {
     private long pk;
 
     @Basic(optional = false)
-    @Temporal(TemporalType.TIMESTAMP)
     @Column(name = "created_time", updatable = false)
     private Date createdTime;
 
