@@ -63,7 +63,7 @@ public class SchemaGenerator {
         map.put("jakarta.persistence.schema-generation.scripts.action", "drop-and-create");
         map.put("jakarta.persistence.schema-generation.scripts.create-target", createScript);
         map.put("jakarta.persistence.schema-generation.scripts.drop-target", dropScript);
-        map.put("hibernate.temp.use_jdbc_metadata_defaults", "false");
+        map.put("hibernate.boot.allow_jdbc_metadata_access", "false");
         Persistence.generateSchema("dcm4chee-arc", map);
     }
 
