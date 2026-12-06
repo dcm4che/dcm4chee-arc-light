@@ -53,5 +53,9 @@ alter table ups drop constraint DF_ups_department;
 alter table patient_id alter column created_time datetime2(6) not null;
 alter table patient_id alter column updated_time datetime2(6) not null;
 alter table patient_id drop column pat_id_type_code;
+alter table patient_id drop constraint UKq9cv3b9n0uv93ugud52uiw9k1;
+alter table patient_id alter column pat_name nvarchar(255) not null;
+alter table patient_id add constraint UKq9cv3b9n0uv93ugud52uiw9k1
+    unique (pat_id, entity_id, entity_uid, entity_uid_type, pat_name);
 
 alter table metadata drop constraint DF_metadata_num_instances;
