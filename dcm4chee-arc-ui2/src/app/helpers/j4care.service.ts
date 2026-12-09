@@ -1270,6 +1270,23 @@ export class j4care {
         }
     }
 
+    /**
+     * Encodes a value (e.g. a device name) for use as one path segment of a router URL string passed to
+     * navigateByUrl / routerLink, the same way the Angular DefaultUrlSerializer does.
+     * Without it, '(' and ')' are parsed as auxiliary route syntax and '/' as segment separator,
+     * so the route parameter gets truncated (e.g. "Locatie Volusion Hilversum (VHI_V730_01)").
+     */
+    static encodeRouteSegment(segment:string):string {
+        return encodeURIComponent(segment || '')
+            .replace(/%40/g, '@')
+            .replace(/%3A/gi, ':')
+            .replace(/%24/g, '$')
+            .replace(/%2C/gi, ',')
+            .replace(/%26/gi, '&')
+            .replace(/\(/g, '%28')
+            .replace(/\)/g, '%29');
+    }
+
     static encode64(inputStr) {
         let b64 = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/=";
         let outputStr = '';

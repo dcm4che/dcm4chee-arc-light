@@ -57,7 +57,7 @@
                     </td>
                     <td>{{ae['dicomAETitle']}}</td>
                     <td>
-                        <a i18n-title="@@edit_device" title="Edit device" href="" routerLink="/device/edit/{{ae['dicomDeviceName']}}">
+                        <a i18n-title="@@edit_device" title="Edit device" href="" [routerLink]="['/device/edit', ae['dicomDeviceName']]">
                             {{ae['dicomDeviceName']}}
                         </a>
                     </td>

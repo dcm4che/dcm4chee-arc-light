@@ -53,7 +53,7 @@
                             <td>
                                 @if (device['dicomDeviceName']){
                                     <div >
-                                        <a i18n-title="@@edit_device"  title="Edit device" href="" routerLink="/device/edit/{{device['dicomDeviceName']}}">
+                                        <a i18n-title="@@edit_device"  title="Edit device" href="" [routerLink]="['/device/edit', device['dicomDeviceName']]">
                                             {{device['dicomDeviceName']}}
                                         </a>
                                     </div>

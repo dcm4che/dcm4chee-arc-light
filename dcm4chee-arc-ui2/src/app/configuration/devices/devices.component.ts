@@ -143,7 +143,7 @@ export class DevicesComponent implements OnInit{
     }
     editDevice(devicename){
         if (devicename && devicename != ''){
-            this.router.navigateByUrl('/device/edit/' + devicename);
+            this.router.navigateByUrl('/device/edit/' + j4care.encodeRouteSegment(devicename));
         }
     }
     loadMoreDevices(){

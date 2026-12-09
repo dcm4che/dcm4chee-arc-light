@@ -911,7 +911,7 @@ export class DeviceConfiguratorService{
                         if (_.hasIn(m, 'items.$ref')) {
                             if (value && _.isObject(value)){
                                 if (Object.keys(value).length === 0){
-                                    url = '/device/edit/' + params.device;
+                                    url = '/device/edit/' + j4care.encodeRouteSegment(params.device);
                                     url = url +  ((params.devicereff) ? '/' + params.devicereff + '.' + i + '[0]' : '/' + i + '[0]');
                                     url = url +  ((params.schema) ? '/' + params.schema + '.' + propertiesPath + '.' + i : '/properties.' + i);
                                     console.log('url', url);
@@ -931,7 +931,7 @@ export class DeviceConfiguratorService{
                                         let title;
                                         maxVali = parseInt(vali);
                                         // $this.replaceCharactersInTitleKey(m.titleKey,valm);
-                                        url = '/device/edit/' + params.device;
+                                        url = '/device/edit/' + j4care.encodeRouteSegment(params.device);
                                         url = url +  ((params.devicereff) ? '/' + params.devicereff + '.' + i + '[' + vali + ']' : '/' + i + '[' + vali + ']');
                                         url = url +  ((params.schema) ? '/' + params.schema + '.' + propertiesPath + '.' + i : '/properties.' + i);
                                         if (_.hasIn(m, 'titleKey')){
@@ -948,7 +948,7 @@ export class DeviceConfiguratorService{
                                             refString: `/dicomNetworkConnection/${vali}`
                                         });
                                     });
-                                    let addUrl = '/device/edit/' + params.device;
+                                    let addUrl = '/device/edit/' + j4care.encodeRouteSegment(params.device);
                                     addUrl = addUrl +  ((params.devicereff) ? '/' + params.devicereff + '.' + i + '[' + (maxVali + 1) + ']' : '/' + i + '[' + (maxVali + 1) + ']');
                                     addUrl = addUrl +  ((params.schema) ? '/' + params.schema + '.' + propertiesPath + '.' + i : '/properties.' + i);
                                     console.log('addUrl', addUrl);
@@ -965,7 +965,7 @@ export class DeviceConfiguratorService{
                                     });
                                 }
                             }else{
-                                let addUrl = '/device/edit/' + params.device;
+                                let addUrl = '/device/edit/' + j4care.encodeRouteSegment(params.device);
                                 addUrl = addUrl +  ((params.devicereff) ? '/' + params.devicereff + '.' + i + '[0]' : '/' + i + '[0]');
                                 addUrl = addUrl +  ((params.schema) ? '/' + params.schema + '.' + propertiesPath + '.' + i : '/properties.' + i);
                                 form.push({
@@ -987,7 +987,7 @@ export class DeviceConfiguratorService{
                                     let title;
                                     maxVali = parseInt(vali);
                                     // $this.replaceCharactersInTitleKey(m.titleKey,valm);
-                                    url = '/device/edit/' + params.device;
+                                    url = '/device/edit/' + j4care.encodeRouteSegment(params.device);
                                     url = url +  ((params.devicereff) ? '/' + params.devicereff + '.' + i + '[' + vali + ']' : '/' + i + '[' + vali + ']');
                                     url = url +  ((params.schema) ? '/' + params.schema + '.' + propertiesPath + '.' + i : '/properties.' + i);
                                     if (_.hasIn(m, 'titleKey')){
@@ -1005,7 +1005,7 @@ export class DeviceConfiguratorService{
                                         show: (this.defaultOpenBlock === 'child')
                                     });
                                 });
-                                let addUrl = '/device/edit/' + params.device;
+                                let addUrl = '/device/edit/' + j4care.encodeRouteSegment(params.device);
                                 addUrl = addUrl +  ((params.devicereff) ? '/' + params.devicereff + '.' + i + '[' + (maxVali + 1) + ']' : '/' + i + '[' + (maxVali + 1) + ']');
                                 addUrl = addUrl +  ((params.schema) ? '/' + params.schema + '.' + propertiesPath + '.' + i : '/properties.' + i);
                                 console.log('*addUrl', addUrl);
@@ -1020,7 +1020,7 @@ export class DeviceConfiguratorService{
                                 });
                             }else{
                                 if (_.hasIn(m, 'items.properties')){
-                                    let addUrl = '/device/edit/' + params.device;
+                                    let addUrl = '/device/edit/' + j4care.encodeRouteSegment(params.device);
                                     addUrl = addUrl +  ((params.devicereff) ? '/' + params.devicereff + '.' + i + '[0]' : '/' + i + '[0]');
                                     addUrl = addUrl +  ((params.schema) ? '/' + params.schema + '.' + propertiesPath + '.' + i : '/properties.' + i);
                                     form.push({
@@ -1108,7 +1108,7 @@ export class DeviceConfiguratorService{
                 }else{
                     value =  _.size(value);
                 }
-                let url = '/device/edit/' + params.device;
+                let url = '/device/edit/' + j4care.encodeRouteSegment(params.device);
                 url = url +  ((params.devicereff) ? '/' + params.devicereff + '.' + i : '/' + i);
                 url = url +  ((params.schema) ? '/' + params.schema + '.' + propertiesPath + '.' + i : '/properties.' + i);
                 form.push({

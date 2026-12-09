@@ -102,7 +102,7 @@ export class Hl7ApplicationsComponent implements OnInit {
     };
     editDevice(devicename: string) {
         if (devicename && devicename != '') {
-            this.router.navigateByUrl('/device/edit/' + devicename + '/dcmDevice/properties.dcmDevice');
+            this.router.navigateByUrl('/device/edit/' + j4care.encodeRouteSegment(devicename) + '/dcmDevice/properties.dcmDevice');
         }
     }
     getHl7ApplicationsList(retries) {

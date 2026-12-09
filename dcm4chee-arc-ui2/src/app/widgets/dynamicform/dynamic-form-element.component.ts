@@ -188,7 +188,7 @@ export class DynamicFormElementComponent implements OnInit, OnDestroy{
                         $this.deviceConfiguratorService.device = {};
                         $this.deviceConfiguratorService.schema = {};
                         $this.router.navigateByUrl('blank').then(() => {
-                            $this.router.navigateByUrl(`/device/edit/${deviceName}`);
+                            $this.router.navigateByUrl(`/device/edit/${j4care.encodeRouteSegment(deviceName)}`);
                         });
                         // $this.router.navigateByUrl(`/device/edit/${deviceName}`);
                     });
@@ -225,11 +225,11 @@ export class DynamicFormElementComponent implements OnInit, OnDestroy{
                     $this.controlService.reloadArchive().subscribe((res) => {
                             $this.mainservice.showMsg($localize `:@@archive_reloaded_successfully:Archive reloaded successfully!`);
                             $this.router.navigateByUrl('blank').then(() => {
-                                $this.router.navigateByUrl(`/device/edit/${deviceName}`);
+                                $this.router.navigateByUrl(`/device/edit/${j4care.encodeRouteSegment(deviceName)}`);
                             });
                         }, (err) => {
                             $this.router.navigateByUrl('blank').then(() => {
-                                $this.router.navigateByUrl(`/device/edit/${deviceName}`);
+                                $this.router.navigateByUrl(`/device/edit/${j4care.encodeRouteSegment(deviceName)}`);
                             });
                         }
                     );

@@ -157,7 +157,7 @@ export class DeviceConfiguratorComponent implements OnInit, OnDestroy {
                                     }
                                 );
                                 setTimeout(() => {
-                                    $this.router.navigateByUrl(`/device/edit/${value.dicomDeviceName}`);
+                                    $this.router.navigateByUrl(`/device/edit/${j4care.encodeRouteSegment(value.dicomDeviceName)}`);
                                 }, 200);
                                 this.changeDetector.detectChanges();
                             },
@@ -352,7 +352,7 @@ export class DeviceConfiguratorComponent implements OnInit, OnDestroy {
                  $this.model = undefined;*/
                 if (!(_.hasIn(params, 'devicereff') && _.hasIn(params, 'schema')) || !$this.service.schema) {
                     let newBreadcrumbObject = {
-                        url: '/device/edit/' + params['device'],
+                        url: '/device/edit/' + j4care.encodeRouteSegment(params['device']),
                         title: params['device'],
                         prefixArray:[],
                         suffixArray:[],
@@ -461,7 +461,7 @@ export class DeviceConfiguratorComponent implements OnInit, OnDestroy {
                     this.isNew = false;
                 }
                 let prefixSuffix;
-                let newUrl = '/device/edit/' + params['device'] + '/' + params['devicereff'] + '/' + params['schema'];
+                let newUrl = '/device/edit/' + j4care.encodeRouteSegment(params['device']) + '/' + params['devicereff'] + '/' + params['schema'];
                 if(this.inClone)
                     prefixSuffix = this.service.getPrefixAndSuffixArray(newUrl,this.service.allOptions[params['clone']]);
                 else
@@ -583,7 +583,7 @@ export class DeviceConfiguratorComponent implements OnInit, OnDestroy {
                 this.isNew = false;
             }
             let prefixSuffix;
-            let newUrl = '/device/edit/' + params['device'] + '/' + params['devicereff'] + '/' + params['schema'];
+            let newUrl = '/device/edit/' + j4care.encodeRouteSegment(params['device']) + '/' + params['devicereff'] + '/' + params['schema'];
             if(this.inClone)
                 prefixSuffix = this.service.getPrefixAndSuffixArray(newUrl,this.service.allOptions[params['clone']]);
             else
