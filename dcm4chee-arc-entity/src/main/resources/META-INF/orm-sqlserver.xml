@@ -39,7 +39,12 @@
   ~ **** END LICENSE BLOCK *****
   -->
 
-<entity-mappings xmlns="https://jakarta.ee/xml/ns/persistence/orm" version="3.1">
+<!--
+  Hibernate mapping namespace (instead of the JPA one) for <nationalized/>: the nvarchar columns are bound
+  as NVARCHAR, so the driver keeps them Unicode also with sendStringParametersAsUnicode=false, while the
+  varchar columns are sent as varchar and can use their indexes.
+  -->
+<entity-mappings xmlns="http://www.hibernate.org/xsd/orm/mapping" version="7.0">
 
   <package>org.dcm4chee.arc.entity</package>
 
@@ -49,6 +54,7 @@
     <attributes>
       <basic name="codeMeaning" optional="false">
         <column name="code_meaning" column-definition="nvarchar(255)" />
+        <nationalized/>
       </basic>
     </attributes>
   </entity>
@@ -57,6 +63,7 @@
     <attributes>
       <basic name="textValue">
         <column name="text_value" column-definition="nvarchar(255)" />
+        <nationalized/>
       </basic>
     </attributes>
   </entity>
@@ -65,6 +72,7 @@
     <attributes>
       <basic name="accessionNumber">
         <column name="accession_no" column-definition="nvarchar(255)" />
+        <nationalized/>
       </basic>
     </attributes>
   </entity>
@@ -73,6 +81,7 @@
     <attributes>
       <basic name="accessionNumber" optional="false">
         <column name="accession_no" column-definition="nvarchar(255)" />
+        <nationalized/>
       </basic>
     </attributes>
   </entity>
@@ -81,21 +90,27 @@
     <attributes>
       <basic name="accessionNumber" optional="false">
         <column name="accession_no" column-definition="nvarchar(255)" />
+        <nationalized/>
       </basic>
       <basic name="admissionID" optional="false">
         <column name="admission_id" column-definition="nvarchar(255)" />
+        <nationalized/>
       </basic>
       <basic name="institutionalDepartmentName" optional="false">
         <column name="department" column-definition="nvarchar(255)" />
+        <nationalized/>
       </basic>
       <basic name="institutionName" optional="false">
         <column name="institution" column-definition="nvarchar(255)" />
+        <nationalized/>
       </basic>
       <basic name="requestedProcedureID" optional="false">
         <column name="req_proc_id" column-definition="nvarchar(255)" />
+        <nationalized/>
       </basic>
       <basic name="scheduledProcedureStepID" optional="false">
         <column name="sps_id" column-definition="nvarchar(255)" />
+        <nationalized/>
       </basic>
     </attributes>
   </entity>
@@ -104,6 +119,7 @@
     <attributes>
       <basic name="patientName" optional="false">
         <column name="pat_name" column-definition="nvarchar(255)" updatable="false" />
+        <nationalized/>
       </basic>
     </attributes>
   </entity>
@@ -112,12 +128,15 @@
     <attributes>
       <basic name="alphabeticName" optional="false">
         <column name="alphabetic_name" column-definition="nvarchar(255)"/>
+        <nationalized/>
       </basic>
       <basic name="ideographicName" optional="false">
         <column name="ideographic_name" column-definition="nvarchar(255)"/>
+        <nationalized/>
       </basic>
       <basic name="phoneticName" optional="false">
         <column name="phonetic_name" column-definition="nvarchar(255)"/>
+        <nationalized/>
       </basic>
     </attributes>
   </entity>
@@ -126,15 +145,19 @@
     <attributes>
       <basic name="institutionalDepartmentName" optional="false">
         <column name="department" column-definition="nvarchar(255)" />
+        <nationalized/>
       </basic>
       <basic name="institutionName" optional="false">
         <column name="institution" column-definition="nvarchar(255)" />
+        <nationalized/>
       </basic>
       <basic name="seriesDescription" optional="false">
         <column name="series_desc" column-definition="nvarchar(255)" />
+        <nationalized/>
       </basic>
       <basic name="stationName" optional="false">
         <column name="station_name" column-definition="nvarchar(255)" />
+        <nationalized/>
       </basic>
     </attributes>
   </entity>
@@ -143,15 +166,19 @@
     <attributes>
       <basic name="accessionNumber" optional="false">
         <column name="accession_no" column-definition="nvarchar(255)" />
+        <nationalized/>
       </basic>
       <basic name="requestedProcedureID" optional="false">
         <column name="req_proc_id" column-definition="nvarchar(255)" />
+        <nationalized/>
       </basic>
       <basic name="requestingService" optional="false">
         <column name="req_service" column-definition="nvarchar(255)" />
+        <nationalized/>
       </basic>
       <basic name="scheduledProcedureStepID" optional="false">
         <column name="sps_id" column-definition="nvarchar(255)" />
+        <nationalized/>
       </basic>
     </attributes>
   </entity>
@@ -160,15 +187,19 @@
     <attributes>
       <basic name="accessionNumber" optional="false">
         <column name="accession_no" column-definition="nvarchar(255)" />
+        <nationalized/>
       </basic>
       <basic name="requestedProcedureID" optional="false">
         <column name="req_proc_id" column-definition="nvarchar(255)" />
+        <nationalized/>
       </basic>
       <basic name="requestingService" optional="false">
         <column name="req_service" column-definition="nvarchar(255)" />
+        <nationalized/>
       </basic>
       <basic name="scheduledProcedureStepID" optional="false">
         <column name="sps_id" column-definition="nvarchar(255)" />
+        <nationalized/>
       </basic>
     </attributes>
   </entity>
@@ -177,15 +208,19 @@
     <attributes>
       <basic name="accessionNumber" optional="false">
         <column name="accession_no" column-definition="nvarchar(255)" />
+        <nationalized/>
       </basic>
       <basic name="admissionID" optional="false">
         <column name="admission_id" column-definition="nvarchar(255)" />
+        <nationalized/>
       </basic>
       <basic name="studyDescription" optional="false">
         <column name="study_desc" column-definition="nvarchar(255)" />
+        <nationalized/>
       </basic>
       <basic name="studyID" optional="false">
         <column name="study_id" column-definition="nvarchar(255)" />
+        <nationalized/>
       </basic>
     </attributes>
   </entity>
@@ -194,12 +229,15 @@
     <attributes>
       <basic name="admissionID" optional="false">
         <column name="admission_id" column-definition="nvarchar(255)" />
+        <nationalized/>
       </basic>
       <basic name="upsLabel" optional="false">
         <column name="ups_label" column-definition="nvarchar(255)" />
+        <nationalized/>
       </basic>
       <basic name="worklistLabel" optional="false">
         <column name="worklist_label" column-definition="nvarchar(255)" />
+        <nationalized/>
       </basic>
     </attributes>
   </entity>
@@ -208,12 +246,15 @@
     <attributes>
       <basic name="accessionNumber" optional="false">
         <column name="accession_no" column-definition="nvarchar(255)" />
+        <nationalized/>
       </basic>
       <basic name="requestedProcedureID" optional="false">
         <column name="req_proc_id" column-definition="nvarchar(255)" />
+        <nationalized/>
       </basic>
       <basic name="requestingService" optional="false">
         <column name="req_service" column-definition="nvarchar(255)" />
+        <nationalized/>
       </basic>
     </attributes>
   </entity>
