@@ -281,7 +281,7 @@ public class FHIRBuilder {
             String retrieveAET = study.getString(
                     PrivateTag.PrivateCreator, PrivateTag.ReceivingApplicationEntityTitleOfSeries);
             if (retrieveAET != null) {
-                ApplicationEntity retrieveAE = arcdev.getDevice().getApplicationEntity(retrieveAET);
+                ApplicationEntity retrieveAE = arcdev.getDevice().getApplicationEntity(retrieveAET, true);
                 if (retrieveAE != null && retrieveAE.isInstalled()) {
                     writer.writeStartElement("extension");
                     writer.writeAttribute("url", "http://esveikata.lt/Profile/ltnhr-imagingstudy#organization");
