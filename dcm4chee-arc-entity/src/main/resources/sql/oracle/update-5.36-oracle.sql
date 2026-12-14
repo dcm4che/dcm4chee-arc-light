@@ -53,5 +53,6 @@ alter table ups modify department default null;
 alter table patient_id modify created_time not null;
 alter table patient_id modify updated_time not null;
 alter table patient_id drop column pat_id_type_code;
+alter table patient_id modify pat_name nvarchar2(255);
 
 alter table metadata modify num_instances default null;

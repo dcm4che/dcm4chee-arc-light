@@ -215,6 +215,9 @@
         <generated-value strategy="SEQUENCE" generator="patient_id_pk_seq"/>
         <sequence-generator name="patient_id_pk_seq" sequence-name="patient_id_pk_seq" allocation-size="1"/>
       </id>
+      <basic name="patientName" optional="false">
+        <column name="pat_name" column-definition="nvarchar2(255)" updatable="false" />
+      </basic>
     </attributes>
   </entity>
 
