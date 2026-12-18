@@ -267,10 +267,6 @@ public class Location {
     @JoinColumn(name = "instance_fk", updatable = true)
     private Instance instance;
 
-    public static boolean isDicomFile(Location location) {
-        return location.objectType == ObjectType.DICOM_FILE;
-    }
-
     public static final class Builder {
         private long pk;
         private String storageID;
@@ -438,6 +434,14 @@ public class Location {
 
     public ObjectType getObjectType() {
         return objectType;
+    }
+
+    public boolean isDicomFile() {
+        return objectType == ObjectType.DICOM_FILE;
+    }
+
+    public boolean isMetadata() {
+        return objectType == ObjectType.METADATA;
     }
 
     public Integer getMultiReference() {

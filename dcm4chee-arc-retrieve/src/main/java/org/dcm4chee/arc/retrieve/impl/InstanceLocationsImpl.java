@@ -203,4 +203,9 @@ public class InstanceLocationsImpl implements InstanceLocations {
     public boolean isMultiframe() {
         return attributes.getInt(Tag.NumberOfFrames, 1) > 1;
     }
+
+    @Override
+    public String[] getStorageTransferSyntaxUIDs() {
+        return locations.stream().filter(Location::isDicomFile).map(Location::getTransferSyntaxUID).distinct().toArray(String[]::new);
+    }
 }

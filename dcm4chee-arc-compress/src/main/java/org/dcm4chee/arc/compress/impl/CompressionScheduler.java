@@ -215,6 +215,6 @@ public class CompressionScheduler extends Scheduler {
     }
 
     private boolean alreadyCompressed(List<Location> locations, String tsuid) {
-        return locations.stream().anyMatch(l -> Location.isDicomFile(l) && l.getTransferSyntaxUID().equals(tsuid));
+        return locations.stream().filter(Location::isDicomFile).anyMatch(l -> l.getTransferSyntaxUID().equals(tsuid));
     }
 }

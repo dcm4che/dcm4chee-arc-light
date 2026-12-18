@@ -2013,7 +2013,8 @@ class ArchiveDeviceFactory {
                 0, "AttributeFilters",
                 "Attribute Filters",
                 null,
-                union(PATIENT_ATTRS, STUDY_ATTRS, SERIES_ATTRS, INSTANCE_ATTRS)));
+                union(PATIENT_ATTRS, STUDY_ATTRS, SERIES_ATTRS, INSTANCE_ATTRS,
+                        new int[] { Tag.AvailableTransferSyntaxUID })));
         ext.addAttributeSet(newAttributeSet(AttributeSet.Type.LEADING_CFIND_SCP,
                 0, "*",
                 "Default",

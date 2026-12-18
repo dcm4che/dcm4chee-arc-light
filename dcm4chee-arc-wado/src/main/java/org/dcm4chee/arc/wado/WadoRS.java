@@ -1661,6 +1661,7 @@ public class WadoRS {
         StringBuffer sb = device.getDeviceExtension(ArchiveDeviceExtension.class).remapRetrieveURL(request);
         sb.setLength(sb.lastIndexOf("/metadata"));
         mkInstanceURL(sb, inst);
+        metadata.setString(Tag.AvailableTransferSyntaxUID, VR.UI, inst.getStorageTransferSyntaxUIDs());
         setBulkdataURI(metadata, sb.toString());
         coerce.coerce(metadata, null);
         if (ctx.getMetadataFilter() != null)

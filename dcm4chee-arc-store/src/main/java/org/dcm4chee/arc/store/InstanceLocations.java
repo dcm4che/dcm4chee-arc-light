@@ -85,4 +85,6 @@ public interface InstanceLocations {
     boolean isVideo();
 
     boolean isMultiframe();
+
+    String[] getStorageTransferSyntaxUIDs();
 }

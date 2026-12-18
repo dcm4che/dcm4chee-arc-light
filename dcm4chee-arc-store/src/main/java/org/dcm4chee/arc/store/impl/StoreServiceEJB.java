@@ -789,8 +789,8 @@ public class StoreServiceEJB {
 
     private boolean replaceLocationOnDifferentStorage(StoreSession session, Instance prevInstance) {
         String storageID = session.getObjectStorageID();
-        return prevInstance.getLocations().stream().anyMatch(
-                l -> Location.isDicomFile(l) && !l.getStorageID().equals(storageID));
+        return prevInstance.getLocations().stream().filter(Location::isDicomFile)
+                .anyMatch(l -> !l.getStorageID().equals(storageID));
     }
 
     private List<String> queryStorageIDsOfStudy(Study study) {
