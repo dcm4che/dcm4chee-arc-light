@@ -757,8 +757,6 @@ class ArchiveDeviceFactory {
             UID.CTImageStorageForProcessing,
             UID.EnhancedCTImageStorageForProcessing,
             UID.LegacyConvertedEnhancedCTImageStorageForProcessing,
-            UID.UltrasoundMultiFrameImageStorageRetired,
-            UID.UltrasoundMultiFrameImageStorage,
             UID.MRImageStorage,
             UID.EnhancedMRImageStorage,
             UID.EnhancedMRColorImageStorage,
@@ -771,7 +769,6 @@ class ArchiveDeviceFactory {
             UID.SecondaryCaptureImageStorage,
             UID.MultiFrameGrayscaleByteSecondaryCaptureImageStorage,
             UID.MultiFrameGrayscaleWordSecondaryCaptureImageStorage,
-            UID.MultiFrameTrueColorSecondaryCaptureImageStorage,
             UID.XRayAngiographicImageStorage,
             UID.EnhancedXAImageStorage,
             UID.XRayRadiofluoroscopicImageStorage,
@@ -786,7 +783,6 @@ class ArchiveDeviceFactory {
             UID.IntravascularOpticalCoherenceTomographyImageStorageForProcessing,
             UID.NuclearMedicineImageStorage,
             UID.VLImageStorageTrial,
-            UID.VLMultiFrameImageStorageTrial,
             UID.VLEndoscopicImageStorage,
             UID.VLMicroscopicImageStorage,
             UID.VLSlideCoordinatesMicroscopicImageStorage,
@@ -856,6 +852,49 @@ class ArchiveDeviceFactory {
 
     static final String[] VIDEO_TSUIDS = {
             UID.JPEGBaseline8Bit,
+            UID.MPEG2MPML,
+            UID.MPEG2MPMLF,
+            UID.MPEG2MPHL,
+            UID.MPEG2MPHLF,
+            UID.MPEG4HP41BD,
+            UID.MPEG4HP41BDF,
+            UID.MPEG4HP41,
+            UID.MPEG4HP41F,
+            UID.MPEG4HP422D,
+            UID.MPEG4HP422DF,
+            UID.MPEG4HP423D,
+            UID.MPEG4HP423DF,
+            UID.MPEG4HP42STEREO,
+            UID.MPEG4HP42STEREOF,
+            UID.HEVCMP51,
+            UID.HEVCM10P51
+    };
+
+    static final String[] IMAGE_OR_VIDEO_CUIDS = {
+            UID.UltrasoundMultiFrameImageStorageRetired,
+            UID.UltrasoundMultiFrameImageStorage,
+            UID.MultiFrameTrueColorSecondaryCaptureImageStorage,
+            UID.VLMultiFrameImageStorageTrial
+    };
+
+    static final String[] IMAGE_AND_VIDEO_TSUIDS = {
+            UID.ImplicitVRLittleEndian,
+            UID.ExplicitVRLittleEndian,
+            UID.JPEGBaseline8Bit,
+            UID.JPEGExtended12Bit,
+            UID.JPEGLosslessSV1,
+            UID.JPEGLossless,
+            UID.JPEGLSLossless,
+            UID.JPEGLSNearLossless,
+            UID.JPEG2000Lossless,
+            UID.JPEG2000,
+            UID.JPEGXLLossless,
+            UID.JPEGXLJPEGRecompression,
+            UID.JPEGXL,
+            UID.HTJ2KLossless,
+            UID.HTJ2KLosslessRPCL,
+            UID.HTJ2K,
+            UID.RLELossless,
             UID.MPEG2MPML,
             UID.MPEG2MPMLF,
             UID.MPEG2MPHL,
@@ -1059,6 +1098,27 @@ class ArchiveDeviceFactory {
     static final String[] OTHER_TSUIDS = {
             UID.ImplicitVRLittleEndian,
             UID.ExplicitVRLittleEndian
+    };
+
+    static final String[] NATIVE_AND_VIDEO_TSUIDS = {
+            UID.ImplicitVRLittleEndian,
+            UID.ExplicitVRLittleEndian,
+            UID.MPEG2MPML,
+            UID.MPEG2MPMLF,
+            UID.MPEG2MPHL,
+            UID.MPEG2MPHLF,
+            UID.MPEG4HP41BD,
+            UID.MPEG4HP41BDF,
+            UID.MPEG4HP41,
+            UID.MPEG4HP41F,
+            UID.MPEG4HP422D,
+            UID.MPEG4HP422DF,
+            UID.MPEG4HP423D,
+            UID.MPEG4HP423DF,
+            UID.MPEG4HP42STEREO,
+            UID.MPEG4HP42STEREOF,
+            UID.HEVCMP51,
+            UID.HEVCM10P51
     };
 
     static final String[] QUERY_CUIDS = {
@@ -1491,6 +1551,7 @@ class ArchiveDeviceFactory {
         for (int i = 0; i < CUIDS.length; i++) {
             addTCs(ae, null, SCP, CUIDS[i], OTHER_TSUIDS);
         }
+        addTCs(ae, null, SCP, IMAGE_OR_VIDEO_CUIDS, NATIVE_AND_VIDEO_TSUIDS);
         addTCs(ae, null, SCP, VIDEO_CUIDS, VIDEO_TSUIDS);
         return device;
     }
@@ -2434,8 +2495,8 @@ class ArchiveDeviceFactory {
                     },
                     UID.ImplicitVRLittleEndian);
         }
-        String[][] CUIDS = { IMAGE_CUIDS, PRIVATE_IMAGE_CUIDS, VIDEO_CUIDS, SR_CUIDS, OTHER_CUIDS, PRIVATE_CUIDS };
-        String[][] TSUIDS = { IMAGE_TSUIDS, IMAGE_TSUIDS, VIDEO_TSUIDS, SR_TSUIDS, OTHER_TSUIDS, OTHER_TSUIDS };
+        String[][] CUIDS = { IMAGE_CUIDS, PRIVATE_IMAGE_CUIDS, IMAGE_OR_VIDEO_CUIDS, VIDEO_CUIDS, SR_CUIDS, OTHER_CUIDS, PRIVATE_CUIDS };
+        String[][] TSUIDS = { IMAGE_TSUIDS, IMAGE_TSUIDS, IMAGE_AND_VIDEO_TSUIDS, VIDEO_TSUIDS, SR_TSUIDS, OTHER_TSUIDS, OTHER_TSUIDS };
         if (storeSCU) {
             addTCs(ae, EnumSet.of(QueryOption.RELATIONAL), SCP, RETRIEVE_CUIDS, UID.ImplicitVRLittleEndian);
             for (int i = 0; i < CUIDS.length; i++)
