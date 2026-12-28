@@ -263,6 +263,11 @@ public class StowTaskImpl implements StowTask {
             return;
         }
         Attributes refSOP = rsp.getNestedDataset(Tag.ReferencedSOPSequence);
+        if (refSOP == null) {
+            LOG.warn("Missing Referenced SOP Sequence in STOW-RS response from {}", destWebApp);
+            ctx.incrementFailed();
+            return;
+        }
         if (refSOP.contains(Tag.WarningReason))
             ctx.incrementWarning();
         else
