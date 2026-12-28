@@ -178,7 +178,7 @@ public class UpsRS {
     @Path("/workitems/{workitem}")
     public Response updateUPS(
             @PathParam("workitem") String iuid,
-            @QueryParam("Transaction-uid") String transactionUID,
+            @QueryParam("TransactionUid") String transactionUID,
             InputStream in) {
         ArchiveAEExtension arcAE = getArchiveAE();
         validateAcceptedUserRoles(arcAE);

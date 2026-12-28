@@ -142,7 +142,7 @@
           "$ref": "../parameters.json#/workitem"
         },
         {
-          "$ref": "../parameters.json#/Transaction-uid"
+          "$ref": "../parameters.json#/TransactionUid"
         }
       ],
       "requestBody": {
