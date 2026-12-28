@@ -194,6 +194,9 @@ public class RestoreFromMetadataEJB implements RestoreFromMetadata {
         Collection<SeriesRequestAttributes> requestAttributes = series.getRequestAttributes();
         if (seq != null)
             for (Attributes item : seq) {
+                if (item.isEmpty())
+                    continue;
+
                 SeriesRequestAttributes request = new SeriesRequestAttributes(item, arcDev.getFuzzyStr());
                 requestAttributes.add(request);
             }

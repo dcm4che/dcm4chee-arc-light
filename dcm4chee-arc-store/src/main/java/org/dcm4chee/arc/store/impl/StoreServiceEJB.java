@@ -1865,6 +1865,9 @@ public class StoreServiceEJB {
         requestAttributes.clear();
         if (seq != null)
             for (Attributes item : seq) {
+                if (item.isEmpty())
+                    continue;
+
                 SeriesRequestAttributes request = new SeriesRequestAttributes(item, fuzzyStr);
                 requestAttributes.add(request);
             }
@@ -1876,6 +1879,9 @@ public class StoreServiceEJB {
         requestAttributes.clear();
         if (seq != null)
             for (Attributes item : seq) {
+                if (item.isEmpty())
+                    continue;
+
                 InstanceRequestAttributes request = new InstanceRequestAttributes(item, fuzzyStr);
                 requestAttributes.add(request);
             }

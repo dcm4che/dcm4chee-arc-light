@@ -151,7 +151,8 @@ public class StudyServiceEJB {
             requestAttributes.clear();
             if (newRequestAttributes != null)
                 for (Attributes requestAttr : newRequestAttributes) {
-                    requestAttributes.add(new SeriesRequestAttributes(requestAttr, ctx.getFuzzyStr()));
+                    if (!requestAttr.isEmpty())
+                        requestAttributes.add(new SeriesRequestAttributes(requestAttr, ctx.getFuzzyStr()));
                 }
         }
         Attributes.unifyCharacterSets(newAttrs, attrs);
@@ -298,7 +299,8 @@ public class StudyServiceEJB {
 
         for (Attributes requestAttr : requestAttrs) {
             rqAttrsSeq.add(new Attributes(requestAttr));
-            requestAttributes.add(new SeriesRequestAttributes(requestAttr, fuzzyStr));
+            if (!requestAttr.isEmpty())
+                requestAttributes.add(new SeriesRequestAttributes(requestAttr, fuzzyStr));
         }
 
         AttributeFilter seriesAttrFilter = ctx.getSeriesAttributeFilter();
