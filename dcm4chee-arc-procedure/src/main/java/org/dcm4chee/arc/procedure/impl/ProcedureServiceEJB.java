@@ -116,12 +116,12 @@ public class ProcedureServiceEJB {
                 boolean updateSPS = spsItem.update(ctx.getAttributeUpdatePolicy(), mwlSPSItem, null);
                 attrs.remove(Tag.ScheduledProcedureStepSequence);
                 mwlAttrs.remove(Tag.ScheduledProcedureStepSequence);
-                if (!updateSPS
-                        && !attrs.updateSelected(ctx.getAttributeUpdatePolicy(), mwlAttrs, null,
-                                getArchiveDeviceExtension()
-                                      .getAttributeFilter(Entity.MWL)
-                                      .getSelection(false)))
-                    return;
+                boolean updateMWL = attrs.updateSelected(ctx.getAttributeUpdatePolicy(), mwlAttrs, null,
+                        getArchiveDeviceExtension()
+                                .getAttributeFilter(Entity.MWL)
+                                .getSelection(false));
+                if (!updateSPS && !updateMWL)
+                    continue;
                 attrs.newSequence(Tag.ScheduledProcedureStepSequence, 1).add(spsItem);
                 ctx.setAttributes(attrs);
                 updateMWL(ctx, mwlItem);
