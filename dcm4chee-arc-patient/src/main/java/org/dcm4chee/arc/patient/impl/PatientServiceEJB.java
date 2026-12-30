@@ -466,6 +466,7 @@ public class PatientServiceEJB {
         Attributes attrs = pat.getAttributes();
         Attributes newIDAttrs = new Attributes(ctx.getAttributes());
         setNullIfMissing(newIDAttrs, Tag.IssuerOfPatientID, VR.LO);
+        setNullIfMissing(newIDAttrs, Tag.TypeOfPatientID, VR.CS);
         setNullIfMissing(newIDAttrs, Tag.IssuerOfPatientIDQualifiersSequence, VR.SQ);
         setNullIfMissing(newIDAttrs, Tag.OtherPatientIDsSequence, VR.SQ);
         Attributes modified = new Attributes();
