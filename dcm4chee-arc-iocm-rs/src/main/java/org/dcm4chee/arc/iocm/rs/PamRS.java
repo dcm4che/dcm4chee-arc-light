@@ -117,6 +117,7 @@ public class PamRS {
     private static final String SUPER_USER_ROLE = "super-user-role";
     private static final String INVALID_AE = "No such Application Entity: {0}";
     private static final String PATIENT_DELETE_NEVER = "Patient deletion as per configuration is never allowed.";
+    private static final String PATIENT_UPS_DELETION_LOCK = "Patient has UPS Workitems with Deletion Lock.";
     private static final String PATIENT_PK_WITHOUT_STUDIES = "Patient with primary key {0} has non empty studies.";
     private static final String PATIENT_PID_WITHOUT_STUDIES = "Patient with patient identifiers {0} has non empty studies.";
     private static final String PIDS_REQ_PAYLOAD_NOT_TRUSTED = "Patient identifiers {0} in request payload are not with trusted assigning authority";
@@ -292,7 +293,7 @@ public class PamRS {
         if (allowDeletePatient == AllowDeletePatient.ALWAYS
                 || allowDeletePatient == AllowDeletePatient.WITHOUT_STUDIES
                     && patient.getNumberOfStudies() == 0)
-            return null;
+            return patientService.hasUPSWithDeletionLock(patient) ? PATIENT_UPS_DELETION_LOCK : null;
 
         if (allowDeletePatient == AllowDeletePatient.NEVER)
             return PATIENT_DELETE_NEVER;

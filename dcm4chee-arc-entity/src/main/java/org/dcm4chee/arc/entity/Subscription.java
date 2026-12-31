@@ -71,6 +71,9 @@ import jakarta.persistence.*;
 @NamedQuery(
         name=Subscription.DELETE_BY_UPS_WO_DELETION_LOCK,
         query="delete from Subscription sub where sub.ups = ?1 and sub.deletionLock = ?2")
+@NamedQuery(
+        name=Subscription.COUNT_BY_PATIENT_AND_DELETION_LOCK,
+        query="select count(sub) from Subscription sub where sub.ups.patient = ?1 and sub.deletionLock = ?2")
 @Entity
 @Table(name = "subscription",
         uniqueConstraints = @UniqueConstraint(columnNames = {"subscriber_aet", "ups_fk"}))
@@ -83,6 +86,7 @@ public class Subscription {
     public static final String DELETE_BY_IUID_AND_AET = "Subscription.deleteByIUIDAndAET";
     public static final String DELETE_BY_UPS = "Subscription.deleteByUPS";
     public static final String DELETE_BY_UPS_WO_DELETION_LOCK = "Subscription.deleteByUPSWithoutDeletionLock";
+    public static final String COUNT_BY_PATIENT_AND_DELETION_LOCK = "Subscription.countByPatientAndDeletionLock";
 
     @Id
     @GeneratedValue(strategy=GenerationType.IDENTITY)

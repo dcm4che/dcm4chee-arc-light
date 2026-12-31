@@ -618,6 +618,13 @@ public class PatientServiceEJB {
         return patientID;
     }
 
+    public boolean hasUPSWithDeletionLock(Patient patient) {
+        return em.createNamedQuery(Subscription.COUNT_BY_PATIENT_AND_DELETION_LOCK, Long.class)
+                .setParameter(1, patient)
+                .setParameter(2, true)
+                .getSingleResult() > 0;
+    }
+
     public void deletePatient(Patient patient) {
         List<Patient> patients = em.createNamedQuery(Patient.FIND_BY_MERGED_WITH, Patient.class)
                 .setParameter(1, patient)

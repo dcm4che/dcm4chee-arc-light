@@ -657,7 +657,8 @@ public class DeletionServiceEJB {
     private boolean allowDeletePatient(StudyDeleteContext ctx) {
         return arcDev().isDeletePatientOnDeleteLastStudy()
                 && countStudiesOfPatient(ctx.getStudy().getPatient()) == 0
-                && !ctx.isPatientDeletionTriggered();
+                && !ctx.isPatientDeletionTriggered()
+                && !patientService.hasUPSWithDeletionLock(ctx.getStudy().getPatient());
     }
 
     private boolean hasRejectedInstances(Series series) {

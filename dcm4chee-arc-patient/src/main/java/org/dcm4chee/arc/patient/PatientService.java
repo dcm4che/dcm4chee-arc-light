@@ -114,6 +114,8 @@ public interface PatientService {
 
     Patient findPatient(PatientMgtContext ctx);
 
+    boolean hasUPSWithDeletionLock(Patient patient);
+
     void deletePatient(PatientMgtContext ctx);
 
     Patient updatePatientStatus(PatientMgtContext ctx);

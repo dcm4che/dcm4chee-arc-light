@@ -313,6 +313,11 @@ public class PatientServiceImpl implements PatientService {
     }
 
     @Override
+    public boolean hasUPSWithDeletionLock(Patient patient) {
+        return ejb.hasUPSWithDeletionLock(patient);
+    }
+
+    @Override
     public void deletePatient(PatientMgtContext ctx) {
         try {
             ejb.deletePatient(ctx.getPatient());
