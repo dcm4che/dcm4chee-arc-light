@@ -638,7 +638,13 @@ public class PatientServiceEJB {
         em.createNamedQuery(UPS.FIND_BY_PATIENT, UPS.class)
                 .setParameter(1, patient)
                 .getResultList()
-                .forEach(ups -> em.remove(ups));
+                .forEach(ups -> {
+                    em.createNamedQuery(Subscription.DELETE_BY_UPS_WO_DELETION_LOCK)
+                            .setParameter(1, ups)
+                            .setParameter(2, false)
+                            .executeUpdate();
+                    em.remove(ups);
+                });
         em.remove(em.contains(patient) ? patient : em.getReference(Patient.class, patient.getPk()));
         LOG.info("Successfully removed {} from database along with any of its MPPS, MWLs and UPS", patient);
     }
