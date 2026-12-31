@@ -330,12 +330,18 @@ public class PatientServiceEJB {
 
     public void updatePatientIDs(Patient pat, Collection<IDWithIssuer> patientIDs) {
         Collection<IDWithIssuer> newPatientIDs = new LinkedList<>(patientIDs);
-        for (Iterator<PatientID> iter = pat.getPatientIDs().iterator(); iter.hasNext();) {
-            PatientID patientID = iter.next();
+        // keep records with equal ID and issuer, before updating the issuer of remaining records with equal ID
+        Collection<PatientID> changedPatientIDs = new ArrayList<>();
+        for (PatientID patientID : pat.getPatientIDs()) {
+            if (!newPatientIDs.removeIf(newPatientID -> newPatientID.getID().equals(patientID.getID())
+                    && Objects.equals(newPatientID.getIssuer(), patientID.getIssuer())))
+                changedPatientIDs.add(patientID);
+        }
+        for (PatientID patientID : changedPatientIDs) {
             IDWithIssuer newPatientID = removeByID(newPatientIDs, patientID.getID());
             if (newPatientID == null) {
                 em.remove(patientID);
-                iter.remove();
+                pat.getPatientIDs().remove(patientID);
             } else {
                 patientID.setIssuer(newPatientID.getIssuer());
             }
